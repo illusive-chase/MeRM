@@ -1,0 +1,21 @@
+{
+  "dataset": "gso",
+  "manifest": "../../local/data/gso/manifest.json",
+  "indices": [
+    10,
+    11,
+    16,
+    17,
+    26,
+    27,
+    30,
+    31
+  ],
+  "background": "white",
+  "postprocess": "lightweight",
+  "visibility_filter": true,
+  "visibility_resolution": 1024,
+  "threshold_squared": 0.005,
+  "num_samples": null,
+  "seed": 42
+}

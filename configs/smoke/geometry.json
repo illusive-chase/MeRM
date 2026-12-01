@@ -1,0 +1,29 @@
+{
+  "stage": "geometry",
+  "train_manifest": "../../local/smoke/train.json",
+  "validation_manifest": "../../local/smoke/validation.json",
+  "steps": 7,
+  "batch_size": 1,
+  "accumulation": 1,
+  "learning_rate": 0.0004,
+  "weight_decay": 0.05,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "warmup": 1,
+  "seed": 42,
+  "precision": "bf16",
+  "views": 8,
+  "clip_norm": 1.0,
+  "checkpoint_every": 5,
+  "init_geometry": null,
+  "init_checkpoint": null,
+  "log_every": 1,
+  "geometry_loss": {
+    "depth_l2": 1.0,
+    "normal_angular_l1": 0.5,
+    "normal_perceptual": 0.5,
+    "mask_mse": 1.0
+  }
+}

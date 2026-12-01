@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "merm"
+version = "1.0.0"
+description = "MeRM: Large Mesh Reconstruction Model via Neural Geometry Tokens"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT AND Apache-2.0 AND LicenseRef-Tencent-Hunyuan3D-2.1"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md", "src/merm/_vendor/hunyuan3d_vae/LICENSE", "src/merm/_vendor/hunyuan3d_vae/NOTICE", "src/merm/representations/flexicubes/LICENSE.txt", "src/merm/nn/sparse/LICENSE"]
+dependencies = ["numpy>=1.24", "Pillow>=10", "huggingface-hub>=0.24", "safetensors>=0.4"]
+
+[project.urls]
+Homepage = "https://github.com/illusive-chase/MeRM"
+"Project Page" = "https://illusive-chase.github.io/MeRM-Homepage/"
+Paper = "http://arxiv.org/abs/2611.35307"
+Weights = "https://huggingface.co/illusive-chase/MeRM"
+
+# torch, torchvision and xformers are intentionally unpinned here: they must match
+# the CUDA build of the compiled extensions (nvdiffrast, o-voxel, cumesh, flex_gemm),
+# so install them first as described in docs/installation.md.
+[project.optional-dependencies]
+data = ["torch>=2.4", "trimesh>=4"]
+model = ["torch>=2.4", "torchvision", "einops>=0.7", "jaxtyping==0.3.1", "rich>=13", "trimesh>=4", "torchmetrics>=0.11", "opencv-python-headless>=4.10", "scipy", "lpips==0.1.4", "imageio", "imageio-ffmpeg", "ffmpegcv", "tqdm", "matplotlib", "PyYAML", "scikit-image>=0.23", "wandb"]
+dev = ["pytest>=8", "build", "ruff"]
+
+[project.scripts]
+merm = "merm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["merm*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.cpp", "*.cu", "*.json", "LICENSE*", "NOTICE*", "*.md"]
+
+[tool.setuptools.data-files]
+"share/merm" = ["README.md", "THIRD_PARTY_NOTICES.md"]
+"share/merm/configs/models" = ["configs/models/*.json"]
+"share/merm/configs/train" = ["configs/train/*.json"]
+"share/merm/configs/smoke" = ["configs/smoke/*.json"]
+"share/merm/configs/eval" = ["configs/eval/*.json"]
+"share/merm/resources" = ["resources/*.json"]
+"share/merm/docs" = ["docs/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120

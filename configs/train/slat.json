@@ -1,0 +1,23 @@
+{
+  "stage": "slat",
+  "train_manifest": "../../local/split/train.json",
+  "validation_manifest": "../../local/split/validation.json",
+  "steps": 100000,
+  "batch_size": 16,
+  "accumulation": 1,
+  "learning_rate": 0.0004,
+  "weight_decay": 0.05,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "warmup": 3000,
+  "seed": 42,
+  "precision": "bf16",
+  "views": 8,
+  "clip_norm": 1.0,
+  "checkpoint_every": 5000,
+  "init_geometry": "../../local/weights/geometry",
+  "init_checkpoint": null,
+  "log_every": 50
+}

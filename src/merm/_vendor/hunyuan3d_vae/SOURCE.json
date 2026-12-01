@@ -1,0 +1,51 @@
+{
+  "source": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1",
+  "upstream_revision": null,
+  "notice": "Stripped subset of the Hunyuan3D-2.1 ShapeVAE. The original file headers mention the non-commercial license; the current upstream LICENSE (Tencent Hunyuan 3D 2.1 Community License) is shipped alongside.",
+  "files": [
+    {
+      "path": "__init__.py",
+      "sha256": "3971af1f2bf30600f9f89ba94d340ece85de6f83b23dc86c6076e7d0bad0a1ae"
+    },
+    {
+      "path": "autoencoders/__init__.py",
+      "sha256": "c113e363e1025ed03194f0648b3ea1ee2921219fbc3fd8bca3f0c071c90ec42b"
+    },
+    {
+      "path": "autoencoders/attention_processors.py",
+      "sha256": "6fd156761dd9991bb821e67843879cc4bd0f0434bb0b22c23a1fd1a40bf8cd9a"
+    },
+    {
+      "path": "autoencoders/surface_extractors.py",
+      "sha256": "121e564b9b9662f4f51ff4e1d660eb202e4d72946459e356bb8ea2580980e593"
+    },
+    {
+      "path": "autoencoders/volume_decoders.py",
+      "sha256": "e4d6328f15e0bccea877a732cd88dfa9d2ae8ecb8f69ea24b762e88d53f644a8"
+    },
+    {
+      "path": "autoencoders/attention_blocks.py",
+      "sha256": "d378be3a5ae885e47c0b4bafaec22a4c3dc558793f8edf7ae53530ca78f60cc6"
+    },
+    {
+      "path": "autoencoders/model.py",
+      "sha256": "28affa93000dd6299085e4197a999b82edd5d7ab1149eac7d5056dc19c7f32bd"
+    },
+    {
+      "path": "utils/__init__.py",
+      "sha256": "6bcaeb29e398a69194338aed647d1a581b4cf5dc479ea3ddac41f4babdd2115a"
+    },
+    {
+      "path": "utils/utils.py",
+      "sha256": "2e615419c7021726c76448890365b30ba785658e2eccef6f876f7d5632b1c6b8"
+    }
+  ],
+  "license_source": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2.1/refs/heads/main/LICENSE",
+  "license_sha256": "b79ac5e11ce063b6c6570dbe9686a45a03ba08bd248aa6aa82fb342a23a81c0c",
+  "local_changes": [
+    "package-relative imports",
+    "load only from an explicit local snapshot (no implicit downloads)",
+    "torch_cluster fast path for farthest point sampling when available",
+    "gradient checkpointing and fp32 master weights for training (marked [MeRM])"
+  ]
+}
